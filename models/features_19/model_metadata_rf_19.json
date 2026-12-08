@@ -1,0 +1,40 @@
+{
+  "trained_at_utc": "2026-11-14T17:54:17+00:00",
+  "sklearn": "1.9.1",
+  "algorithm": "Random Forest",
+  "features": [
+    "count",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_same_srv_rate",
+    "dst_host_srv_count",
+    "flag_S0",
+    "flag_SF",
+    "logged_in",
+    "same_srv_rate",
+    "serror_rate",
+    "service_http",
+    "hot",
+    "num_failed_logins",
+    "root_shell",
+    "num_compromised",
+    "num_file_creations",
+    "duration",
+    "src_bytes",
+    "dst_bytes"
+  ],
+  "n_estimators": 200,
+  "class_weight": "balanced",
+  "min_samples_leaf": 10,
+  "r2l_multiplier": 3,
+  "settings_selected_by": "grouped-by-attack-type 5-fold CV macro-F1 on Train.txt only",
+  "multiplier_rule": "adopt >1 only if CV macro-F1 gain >= 0.01",
+  "class_names": {
+    "0": "Normal",
+    "1": "DOS",
+    "2": "PROBE",
+    "3": "R2L",
+    "4": "U2R"
+  },
+  "note": "Same 19 features as the 19-feature LR. last_flag excluded."
+}

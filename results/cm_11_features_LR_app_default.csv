@@ -1,0 +1,6 @@
+,pred_Normal,pred_DOS,pred_PROBE,pred_R2L,pred_U2R
+actual_Normal,8447,427,386,266,185
+actual_DOS,1673,5177,441,133,36
+actual_PROBE,164,194,1885,172,6
+actual_R2L,1599,4,391,521,370
+actual_U2R,14,0,8,15,30

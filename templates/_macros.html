@@ -1,0 +1,38 @@
+{# ---- small inline SVG icon set (no external files needed) ---- #}
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {%- if name == 'shield' %}<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  {%- elif name == 'activity' %}<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+  {%- elif name == 'check' %}<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+  {%- elif name == 'warn' %}<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+  {%- elif name == 'octagon' %}<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+  {%- elif name == 'info' %}<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+  {%- elif name == 'clock' %}<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+  {%- endif %}
+</svg>
+{%- endmacro %}
+
+{# ---- one numeric input with label, hint and valid range ---- #}
+{% macro number(name, label, hint, lo, hi, step) %}
+<div class="field {{ 'has-error' if errors.get(name) }}">
+  <label for="{{ name }}">{{ label }} <code>{{ name }}</code></label>
+  <input id="{{ name }}" name="{{ name }}" type="number" inputmode="decimal" step="{{ step }}" min="{{ lo }}" max="{{ hi }}"
+         required value="{{ values.get(name, '') }}" placeholder="{{ lo }} to {{ hi }}">
+  <span class="hint">{{ hint }} <span class="range">Valid range: {{ lo }} to {{ hi }}</span></span>
+  {% if errors.get(name) %}<span class="field-error">{{ errors[name] }}</span>{% endif %}
+</div>
+{% endmacro %}
+
+{# ---- one dropdown input ---- #}
+{% macro choice(name, label, hint, options) %}
+<div class="field {{ 'has-error' if errors.get(name) }}">
+  <label for="{{ name }}">{{ label }} <code>{{ name }}</code></label>
+  <select id="{{ name }}" name="{{ name }}" required>
+    {% for val, text in options %}
+    <option value="{{ val }}" {{ 'selected' if values.get(name) == val }}>{{ text }}</option>
+    {% endfor %}
+  </select>
+  <span class="hint">{{ hint }}</span>
+  {% if errors.get(name) %}<span class="field-error">{{ errors[name] }}</span>{% endif %}
+</div>
+{% endmacro %}

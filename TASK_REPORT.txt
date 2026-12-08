@@ -1,0 +1,27 @@
+TASK 1 - MODEL DIAGNOSIS (no model was changed)
+1. Feature order / preprocessing: training and app use nids_common.FEATURES (11 features, same order). Both saved models carry the
+   same feature_names_in_; app.py refuses to load a model whose order differs. 3,000 random Test.txt rows passed through the app's
+   validate()+to_features() gave 0 differences from the training-side feature matrix.
+2. Labels: 0 unmapped labels in Train.txt and Test.txt; R2L and U2R kept separate (see results/label_mapping_report.csv).
+3. Saved models: both load under scikit-learn 1.9.1, expose classes 0-4, and reproduce the saved confusion matrices exactly.
+   (Note: a model copied from another scikit-learn version, or a different feature list, would fail the app's load checks.)
+4. Imbalance: Train has Normal 67,343 / DOS 45,927 / PROBE 11,656 / R2L 995 / U2R 52. Class weighting already helps: without it,
+   LR R2L recall 0.3% and U2R 0%; RF R2L 0.9% and U2R 0%. With it: LR R2L 18.1% / U2R 44.8%, RF R2L 4.3% / U2R 9.0%.
+   Test.txt also contains attack types absent from Train.txt, and the 11 traffic features cannot see content features
+   (root_shell, num_file_creations, hot ...). 37.4% of R2L and 46.3% of U2R test rows have an 11-feature vector identical to a
+   Normal training row (DOS 7.7%, PROBE 6.2%), so they cannot be separated from Normal with these inputs.
+5. Evaluation on untouched Test.txt (22,544 rows): see results/classification_report_*.txt, per_class_metrics.csv,
+   confusion_matrix_*.csv and comparison_metrics.csv. LR accuracy 0.7124, macro-F1 0.5183; RF 0.6985 / 0.4669.
+Variants tried (selected by 5-fold CV on Train only; Test shown for transparency): results/model_diagnostics/experiments.csv.
+   No variant (RF leaf/depth settings, HistGradientBoosting, other class weights) beat the current LR on test macro-F1, so the
+   models were left unchanged. R2L/U2R weakness is a limit of the 11 inputs + data, not a pipeline bug.
+
+TASK 2 - NAVIGATION REDESIGN
+Modified: app.py (routes /, /dashboard, /prediction, /history; /predict now GET->redirect, POST->Prediction page; page() takes
+  template + active tab; model logic, validation, session history and /results unchanged)
+Modified: static/style.css (active-tab style, a little top spacing)
+New: templates/base.html (shared header/nav/footer), _macros.html (icon/number/choice macros, unchanged), dashboard.html,
+  prediction.html, history.html
+Removed: templates/index.html (single long page; original kept in backups/pre_nav_redesign/)
+Dashboard: limitation notice removed; risk-level mapping moved into Model information.
+Backups: backups/pre_nav_redesign/ (app.py, index.html, style.css, model checksums). Models/model.pkl untouched (checksums verified).

@@ -1,0 +1,3 @@
+model,accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,train_time_s,predict_time_s,predict_time_ms_per_sample,cv_train_accuracy_mean,cv_train_macro_f1_mean
+Logistic Regression,0.81962,0.796788,0.810325,0.797018,0.827729,0.81962,0.817436,0.771054,0.00476,0.000243,0.927333,0.897634
+Random Forest,0.798949,0.822444,0.737025,0.765927,0.812544,0.798949,0.794569,5.494894,0.182347,0.009307,0.985848,0.981697

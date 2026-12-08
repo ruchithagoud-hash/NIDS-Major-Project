@@ -1,0 +1,21 @@
+model,features,class,precision,recall,f1,support
+Logistic Regression,11,Normal,0.71,0.8698,0.7818,9711
+Logistic Regression,11,DOS,0.8923,0.694,0.7807,7460
+Logistic Regression,11,PROBE,0.6059,0.7786,0.6815,2421
+Logistic Regression,11,R2L,0.4706,0.1806,0.261,2885
+Logistic Regression,11,U2R,0.0478,0.4478,0.0865,67
+Logistic Regression,16,Normal,0.6971,0.8935,0.7832,9711
+Logistic Regression,16,DOS,0.881,0.6928,0.7756,7460
+Logistic Regression,16,PROBE,0.5838,0.8216,0.6826,2421
+Logistic Regression,16,R2L,0.7125,0.0593,0.1094,2885
+Logistic Regression,16,U2R,0.0753,0.6567,0.1352,67
+Random Forest,11,Normal,0.6218,0.9188,0.7417,9711
+Random Forest,11,DOS,0.8844,0.7078,0.7863,7460
+Random Forest,11,PROBE,0.7181,0.5841,0.6442,2421
+Random Forest,11,R2L,0.7045,0.043,0.081,2885
+Random Forest,11,U2R,0.0741,0.0896,0.0811,67
+Random Forest,16,Normal,0.6298,0.9284,0.7505,9711
+Random Forest,16,DOS,0.8955,0.7453,0.8135,7460
+Random Forest,16,PROBE,0.724,0.5841,0.6465,2421
+Random Forest,16,R2L,0.68,0.0059,0.0117,2885
+Random Forest,16,U2R,0.0732,0.0448,0.0556,67

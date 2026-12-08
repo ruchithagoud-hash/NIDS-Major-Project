@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section id="history">
+  <h2 class="section-title">Prediction history</h2>
+  <p class="section-sub">The most recent predictions from this browser session (up to {{ history_limit }} are shown).</p>
+  <div class="panel">
+    {% if history %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date / time</th><th>Algorithm</th><th>Features</th><th>Predicted class</th><th>Risk level</th><th class="num">Confidence</th></tr></thead>
+        <tbody>
+        {% for item in history|reverse %}
+          <tr>
+            <td>{{ item.get('time', 'not recorded') }}</td>
+            <td>{{ item.get('algorithm', 'Logistic Regression') }}</td>
+            <td>{{ item.get('features', '11') }}</td>
+            <td><strong>{{ item.attack }}</strong></td>
+            <td><span class="risk-pill pill-{{ item.risk.split()[0]|lower }}">{{ item.risk }}</span></td>
+            <td class="num">{{ item.confidence }}%</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      {{ icon('clock') }}
+      <p><strong>No predictions yet</strong></p>
+      <p class="muted">Run a prediction and it will be listed here with its time, algorithm, class, risk level and confidence.</p>
+      <a class="btn-link" href="{{ url_for('prediction') }}">Go to Prediction</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

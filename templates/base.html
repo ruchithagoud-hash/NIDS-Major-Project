@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} | Network Intrusion Detection &amp; Security Analysis System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% from '_macros.html' import icon, number, choice with context %}
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-icon">{{ icon('shield') }}</span>
+      <span class="brand-text">
+        <strong>Network Intrusion Detection &amp; Security Analysis System</strong>
+        <small>Machine learning based traffic analysis for intrusion detection and risk assessment</small>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if active == 'dashboard' }}" {{ 'aria-current=page' if active == 'dashboard' }}>Dashboard</a>
+      <a href="{{ url_for('prediction') }}" class="{{ 'active' if active == 'prediction' }}" {{ 'aria-current=page' if active == 'prediction' }}>Prediction</a>
+      <a href="{{ url_for('history') }}" class="{{ 'active' if active == 'history' }}" {{ 'aria-current=page' if active == 'history' }}>History</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  {% if model_error %}<div class="alert alert-error">{{ model_error }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="wrap footer">
+  Manual network-feature prediction on the NSL-KDD dataset. Not a live packet-capture or monitoring system.
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

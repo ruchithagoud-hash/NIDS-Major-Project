@@ -1,0 +1,7 @@
+model,class,precision,recall,f1,support
+Logistic Regression,Normal,0.821247,0.915457,0.865797,9711
+Logistic Regression,DOS,0.881702,0.69437,0.776903,7460
+Logistic Regression,PROBE,0.687414,0.821148,0.748353,2421
+Random Forest,Normal,0.750752,0.925239,0.828913,9711
+Random Forest,DOS,0.887671,0.705496,0.786168,7460
+Random Forest,PROBE,0.828909,0.580339,0.682702,2421

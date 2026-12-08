@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}Prediction{% endblock %}
+{% block content %}
+<section id="prediction">
+  <h2 class="section-title">Prediction</h2>
+  <p class="section-sub">Enter the connection statistics by hand (this is not live packet capture), or load a real sample record from the NSL-KDD test set.</p>
+
+  {% if errors %}
+  <div class="alert alert-error" role="alert">{{ errors._ if errors._ else 'Please correct the highlighted fields and try again.' }}</div>
+  {% endif %}
+    <div class="predict-grid">
+      <form class="panel" action="{{ url_for('predict') }}#prediction" method="post" id="predict-form">
+
+        <div class="algo-select">
+          <label for="features">Feature set <code>features</code></label>
+          <select id="features" name="features">
+            {% for fs, fs_name in feature_sets.items() %}
+            <option value="{{ fs }}" {{ 'selected' if selected_feature_set == fs }}>{{ fs_name }}</option>
+            {% endfor %}
+          </select>
+          <span class="hint">Each feature set has its own trained models. The 16-feature set adds five content features (see section 5).</span>
+        </div>
+
+        <div class="algo-select">
+          <label for="algorithm">Algorithm <code>algorithm</code></label>
+          <select id="algorithm" name="algorithm">
+            {% for key, name, available in algorithms %}
+            <option value="{{ key }}" {{ 'selected' if selected_algorithm == key }} {{ 'disabled data-unavailable' if not available }}>{{ name }}{{ '' if available else ' (unavailable)' }}</option>
+            {% endfor %}
+          </select>
+          <span class="hint">Both algorithms receive exactly the same features of the selected set, in the same order, and predict the same three classes (Normal, DOS, PROBE).</span>
+        </div>
+
+        <div class="samples">
+          <span>Load a sample record:</span>
+          <button type="button" class="btn-sample" data-sample='{"count":"1","dst_host_diff_srv_rate":"0","dst_host_same_src_port_rate":"0.01","dst_host_same_srv_rate":"1","dst_host_srv_count":"255","flag":"2","logged_in":"1","same_srv_rate":"1","serror_rate":"0","service_http":"1","hot":"0","num_failed_logins":"0","root_shell":"0","num_compromised":"0","num_file_creations":"0","duration":"0","src_bytes":"357","dst_bytes":"247"}'>Normal record</button>
+          <button type="button" class="btn-sample" data-sample='{"count":"244","dst_host_diff_srv_rate":"0.08","dst_host_same_src_port_rate":"0","dst_host_same_srv_rate":"0.08","dst_host_srv_count":"20","flag":"0","logged_in":"0","same_srv_rate":"0.08","serror_rate":"0","service_http":"0","hot":"0","num_failed_logins":"0","root_shell":"0","num_compromised":"0","num_file_creations":"0","duration":"0","src_bytes":"0","dst_bytes":"0"}'>DOS record</button>
+          <button type="button" class="btn-sample" data-sample='{"count":"235","dst_host_diff_srv_rate":"0.94","dst_host_same_src_port_rate":"0.99","dst_host_same_srv_rate":"0","dst_host_srv_count":"1","flag":"2","logged_in":"0","same_srv_rate":"0","serror_rate":"0","service_http":"0","hot":"0","num_failed_logins":"0","root_shell":"0","num_compromised":"0","num_file_creations":"0","duration":"0","src_bytes":"1","dst_bytes":"1"}'>PROBE record</button>
+        </div>
+
+        <fieldset>
+          <legend>1. Connection volume</legend>
+          <div class="fields">
+            {{ number('count', 'Recent connections to the same host', 'Connections to the same destination host in the past 2 seconds.', 0, 511, 1) }}
+            {{ number('dst_host_srv_count', 'Recent connections to the same service', 'Connections to the destination host that used the same service.', 0, 255, 1) }}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Service and host behaviour <span class="muted">(rates are fractions, e.g. 0.5 = 50%)</span></legend>
+          <div class="fields">
+            {{ number('same_srv_rate', 'Same-service rate', 'Share of the recent connections that used the same service.', 0, 1, 'any') }}
+            {{ number('dst_host_same_srv_rate', 'Host same-service rate', 'Share of connections to the destination host that used the same service.', 0, 1, 'any') }}
+            {{ number('dst_host_diff_srv_rate', 'Host different-service rate', 'Share of connections to the destination host that used different services.', 0, 1, 'any') }}
+            {{ number('dst_host_same_src_port_rate', 'Same source-port rate', 'Share of connections to the same service that came from the same source port.', 0, 1, 'any') }}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Connection status and errors</legend>
+          <div class="fields">
+            {{ choice('flag', 'Connection status flag', 'SF = normal start and end. S0 = connection attempt with no reply.', [('2','SF - normal'),('1','S0 - no reply'),('0','Other flag')]) }}
+            {{ number('serror_rate', 'SYN-error rate', 'Share of the recent connections with SYN errors (flags S0 to S3).', 0, 1, 'any') }}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Session details</legend>
+          <div class="fields">
+            {{ choice('logged_in', 'Successfully logged in?', 'Whether a login succeeded on this connection.', [('0','No'),('1','Yes')]) }}
+            {{ choice('service_http', 'HTTP service?', 'Whether the destination service is HTTP.', [('0','No'),('1','Yes')]) }}
+          </div>
+        </fieldset>
+
+        <fieldset id="extra-fields" {{ 'disabled hidden' if selected_feature_set not in ('16', '19') }}>
+          <legend>5. Content features <span class="muted">(16- and 19-feature sets)</span></legend>
+          <div class="fields">
+            {{ number('hot', 'Hot indicators', 'Number of "hot" indicators (access to system directories, program creation or execution).', 0, 1000, 1) }}
+            {{ number('num_failed_logins', 'Failed login attempts', 'Number of failed login attempts.', 0, 100, 1) }}
+            {{ choice('root_shell', 'Root shell obtained?', 'Whether a root shell was obtained.', [('0','No'),('1','Yes')]) }}
+            {{ number('num_compromised', 'Compromised conditions', 'Number of "compromised" conditions.', 0, 10000, 1) }}
+            {{ number('num_file_creations', 'File creation operations', 'Number of file creation operations.', 0, 1000, 1) }}
+          </div>
+        </fieldset>
+
+        <fieldset id="extra-fields-19" {{ 'disabled hidden' if selected_feature_set != '19' }}>
+          <legend>6. Connection size <span class="muted">(19-feature set only)</span></legend>
+          <div class="fields">
+            {{ number('duration', 'Duration (seconds)', 'Length of the connection in seconds.', 0, 100000, 1) }}
+            {{ number('src_bytes', 'Bytes from source', 'Bytes sent from the source to the destination.', 0, 2000000000, 1) }}
+            {{ number('dst_bytes', 'Bytes from destination', 'Bytes sent from the destination to the source.', 0, 2000000000, 1) }}
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn">Predict traffic class</button>
+      </form>
+
+      <div class="result-col">
+        {% if output %}
+        <div class="panel result {{ 'result-normal' if not is_attack else 'result-attack' }} risk-{{ risk_css }}">
+          <div class="result-verdict">
+            {{ icon('check') if not is_attack else icon('warn') }}
+            {{ 'Normal traffic' if not is_attack else 'Suspicious traffic' }}
+          </div>
+          <h3>Security analysis result</h3>
+          <div class="result-row"><span>Algorithm used</span><strong class="algorithm-result">{{ algorithm_name }}</strong></div>
+          <div class="result-row"><span>Feature set</span><strong class="algorithm-result">{{ feature_set_name }}</strong></div>
+          <div class="result-row"><span>Attack class</span><strong class="attack-result">{{ output }}</strong></div>
+          <div class="result-row"><span>Risk level</span><strong class="risk-result risk-pill pill-{{ risk_css }}">{{ risk_level }}</strong></div>
+          <div class="result-row"><span>Prediction confidence</span><strong class="confidence-result">{{ confidence }}%</strong></div>
+          <div class="meter" role="img" aria-label="Confidence {{ confidence }} percent"><div style="width: {{ confidence }}%"></div></div>
+          {% if probabilities %}
+          <h4>All class probabilities</h4>
+          {% for cname, pct in probabilities %}
+          <div class="result-row prob-row"><span>{{ cname }}</span><strong>{{ pct }}%</strong></div>
+          {% endfor %}
+          {% endif %}
+          <p class="note">Confidence is the model's own probability estimate, not a guarantee that the detection is correct. A high "Normal" confidence can still be wrong, for example for attack types the model never saw in training. It is not the overall model accuracy.</p>
+          <p class="note">Prediction confidence represents the model's probability estimate for this individual prediction. It is not the overall model accuracy.</p>
+        </div>
+        {% else %}
+        <div class="panel result-empty">
+          <h3>Security analysis result</h3>
+          <p class="muted">Fill in the form (or load a sample record) and press <strong>Predict traffic class</strong>. The predicted category, risk level and confidence will appear here.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Fills the form with a real NSL-KDD test record. Purely a convenience; the server re-validates everything.
+  // Show the five extra fields only for the 16-feature set (hidden fields are disabled, so they are not submitted).
+  var fsSelect = document.getElementById('features'), extra = document.getElementById('extra-fields');
+  var extra19 = document.getElementById('extra-fields-19'), algo = document.getElementById('algorithm');
+  function syncFeatureSet() {
+    var v = fsSelect.value, on = v === '16' || v === '19', on19 = v === '19';
+    extra.hidden = !on; extra.disabled = !on; extra19.hidden = !on19; extra19.disabled = !on19;
+  }
+  fsSelect.addEventListener('change', syncFeatureSet); syncFeatureSet();
+  document.querySelectorAll('.btn-sample').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sample = JSON.parse(btn.getAttribute('data-sample'));
+      Object.keys(sample).forEach(function (name) {
+        var el = document.getElementById(name);
+        if (el) { el.value = sample[name]; }
+      });
+    });
+  });
+</script>
+{% endblock %}

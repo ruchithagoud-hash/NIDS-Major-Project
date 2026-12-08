@@ -1,0 +1,36 @@
+{
+  "trained_at_utc": "2026-11-14T17:01:51+00:00",
+  "sklearn": "1.9.1",
+  "algorithm": "Logistic Regression",
+  "features": [
+    "count",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_same_srv_rate",
+    "dst_host_srv_count",
+    "flag_S0",
+    "flag_SF",
+    "logged_in",
+    "same_srv_rate",
+    "serror_rate",
+    "service_http",
+    "hot",
+    "num_failed_logins",
+    "root_shell",
+    "num_compromised",
+    "num_file_creations",
+    "duration",
+    "src_bytes",
+    "dst_bytes"
+  ],
+  "r2l_multiplier": 8,
+  "multiplier_selected_by": "grouped-by-attack-type 5-fold CV macro-F1 on Train.txt only",
+  "class_names": {
+    "0": "Normal",
+    "1": "DOS",
+    "2": "PROBE",
+    "3": "R2L",
+    "4": "U2R"
+  },
+  "note": "16 features + duration, src_bytes, dst_bytes. last_flag excluded. Random Forest not validated for this set."
+}

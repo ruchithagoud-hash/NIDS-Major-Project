@@ -1,0 +1,12 @@
+Logistic Regression - 11 traffic features, KDDTest+
+Features (11): count, dst_host_diff_srv_rate, dst_host_same_src_port_rate, dst_host_same_srv_rate, dst_host_srv_count, flag_S0, flag_SF, logged_in, same_srv_rate, serror_rate, service_http
+
+              precision    recall  f1-score   support
+
+      Normal     0.8212    0.9155    0.8658      9711
+         DOS     0.8817    0.6944    0.7769      7460
+       PROBE     0.6874    0.8211    0.7484      2421
+
+    accuracy                         0.8196     19592
+   macro avg     0.7968    0.8103    0.7970     19592
+weighted avg     0.8277    0.8196    0.8174     19592

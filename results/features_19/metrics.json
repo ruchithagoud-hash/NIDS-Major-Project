@@ -1,0 +1,145 @@
+{
+  "experiment": "features_19",
+  "title": "19 features, KDDTest+ (three classes)",
+  "features": [
+    "count",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_same_srv_rate",
+    "dst_host_srv_count",
+    "flag_S0",
+    "flag_SF",
+    "logged_in",
+    "same_srv_rate",
+    "serror_rate",
+    "service_http",
+    "hot",
+    "num_failed_logins",
+    "root_shell",
+    "num_compromised",
+    "num_file_creations",
+    "duration",
+    "src_bytes",
+    "dst_bytes"
+  ],
+  "n_features": 19,
+  "train_rows": 124926,
+  "test_rows": 19592,
+  "class_names": {
+    "0": "Normal",
+    "1": "DOS",
+    "2": "PROBE"
+  },
+  "models": {
+    "lr": {
+      "accuracy": 0.8201306655777868,
+      "macro_precision": 0.7969907782258933,
+      "macro_recall": 0.8108337425445158,
+      "macro_f1": 0.7974654108059095,
+      "weighted_precision": 0.8280257322268153,
+      "weighted_recall": 0.8201306655777868,
+      "weighted_f1": 0.8179524143528103,
+      "per_class": {
+        "Normal": {
+          "precision": 0.8225881047081676,
+          "recall": 0.9157656266090001,
+          "f1": 0.8666796608517688,
+          "support": 9711
+        },
+        "DOS": {
+          "precision": 0.8806248938699269,
+          "recall": 0.6951742627345845,
+          "f1": 0.7769870402277325,
+          "support": 7460
+        },
+        "PROBE": {
+          "precision": 0.6877593360995851,
+          "recall": 0.8215613382899628,
+          "f1": 0.748729531338227,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": [
+        [
+          8893,
+          434,
+          384
+        ],
+        [
+          1755,
+          5186,
+          519
+        ],
+        [
+          163,
+          269,
+          1989
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n      Normal     0.8226    0.9158    0.8667      9711\n         DOS     0.8806    0.6952    0.7770      7460\n       PROBE     0.6878    0.8216    0.7487      2421\n\n    accuracy                         0.8201     19592\n   macro avg     0.7970    0.8108    0.7975     19592\nweighted avg     0.8280    0.8201    0.8180     19592\n",
+      "train_time_s": 0.9451465670000232,
+      "predict_time_s": 0.005581682999974191,
+      "predict_time_ms_per_sample": 0.00028489602899010776,
+      "classes_predicted": [
+        "Normal",
+        "DOS",
+        "PROBE"
+      ]
+    },
+    "rf": {
+      "accuracy": 0.8499387505104125,
+      "macro_precision": 0.8711443577566506,
+      "macro_recall": 0.7811865646485687,
+      "macro_f1": 0.811890741929472,
+      "weighted_precision": 0.8650031198753518,
+      "weighted_recall": 0.8499387505104125,
+      "weighted_f1": 0.8460827877112114,
+      "per_class": {
+        "Normal": {
+          "precision": 0.7931699949655983,
+          "recall": 0.9734321902996602,
+          "f1": 0.8741042119376763,
+          "support": 9711
+        },
+        "DOS": {
+          "precision": 0.9600735048446375,
+          "recall": 0.7703753351206434,
+          "f1": 0.8548267142644652,
+          "support": 7460
+        },
+        "PROBE": {
+          "precision": 0.8601895734597157,
+          "recall": 0.5997521685254027,
+          "f1": 0.7067412995862741,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": [
+        [
+          9453,
+          58,
+          200
+        ],
+        [
+          1677,
+          5747,
+          36
+        ],
+        [
+          788,
+          181,
+          1452
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n      Normal     0.7932    0.9734    0.8741      9711\n         DOS     0.9601    0.7704    0.8548      7460\n       PROBE     0.8602    0.5998    0.7067      2421\n\n    accuracy                         0.8499     19592\n   macro avg     0.8711    0.7812    0.8119     19592\nweighted avg     0.8650    0.8499    0.8461     19592\n",
+      "train_time_s": 6.2137320159999945,
+      "predict_time_s": 0.1277577690000271,
+      "predict_time_ms_per_sample": 0.006520915118417064,
+      "classes_predicted": [
+        "Normal",
+        "DOS",
+        "PROBE"
+      ]
+    }
+  }
+}

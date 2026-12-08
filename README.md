@@ -37,15 +37,13 @@ Achieving **98%+ detection rate** while keeping false alarm rates minimal — a 
 
 ## 🧠 Attack Categories Detected
 
-This system classifies network traffic into **5 classes** — Normal plus 4 attack types:
+This system classifies network traffic into **3 classes** — Normal plus 2 attack types (R2L and U2R records are excluded from training and evaluation):
 
 | Attack Type | Description | Example |
 |-------------|-------------|---------|
 | **Normal** | Legitimate network traffic | Regular HTTP, FTP, SSH requests |
 | **DOS** | Denial of Service — overwhelms resources to cause outage | SYN flood, Ping of Death |
 | **PROBE** | Surveillance/scanning to gather network info | Port scanning, Nmap |
-| **R2L** | Remote-to-Local — unauthorized access from a remote machine | Password guessing, FTP exploits |
-| **U2R** | User-to-Root — privilege escalation to gain root access | Buffer overflow, Rootkit installation |
 
 ---
 
@@ -64,9 +62,7 @@ This system classifies network traffic into **5 classes** — Normal plus 4 atta
 | **Traffic** | Time-window statistics | `count`, `srv_count`, `serror_rate` |
 | **Host-based** | Host-level behavioural stats | `dst_host_count`, `dst_host_srv_count` |
 
-> **Key features for R2L detection:** `duration` (connection duration), `service` (service requested), `num_failed_logins` (host-level failed attempts)
->
-> **Key features for U2R detection:** `num_file_creations` (files created by process), `num_shells` (shell prompts invoked)
+> The app offers three feature sets (11, 16 and 19 features); Logistic Regression and Random Forest are trained for each. See `results/comparison_11_16_19/`.
 
 ---
 
@@ -126,7 +122,7 @@ Output: Normal (0) or Attack (1)
 **Problem 2 — Multi-class Classification:**
 ```
 Input: Network Traffic Features
-Output: Normal | DOS | PROBE | R2L | U2R
+Output: Normal | DOS | PROBE
 ```
 
 Both problems are solved using the same trained model, allowing flexible deployment.
@@ -202,7 +198,7 @@ docker run -p 5000:5000 nids-app
 1. Open the web app in your browser
 2. Enter the **network traffic features** into the input form (e.g., duration, protocol type, service, flag, byte counts, connection rates)
 3. Click **"Predict"**
-4. Get an instant classification: **Normal / DOS / PROBE / R2L / U2R**
+4. Get an instant classification: **Normal / DOS / PROBE** (with the probability of each class)
 
 **Example Input:**
 > Duration: 0, Protocol: TCP, Service: HTTP, Flag: SF, Src Bytes: 181, Dst Bytes: 5450 ...
@@ -266,3 +262,14 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 ---
 
 ⭐ **If you found this project useful, please star the repository — it helps the community discover it!**
+
+
+---
+
+## Three-class version (current)
+
+- Classes: Normal, DOS, PROBE. Records of the R2L and U2R families are dropped from Train.txt and Test.txt (see `results/label_mapping_report.csv`).
+- Train (once, in this order): `python train_compare.py` (11 features), `python train_compare_16.py`, `python train_compare_19.py`, then `python compare_11_16_19.py`.
+- Run: `pip install -r requirements.txt`, `python app.py`, open the printed address, go to **Prediction** and choose a feature set and algorithm.
+- Tests: `python test_feature_sets.py`.
+- The earlier five-class models, results and scripts are kept untouched in `archive_five_class/` (not used by the app).

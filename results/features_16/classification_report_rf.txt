@@ -1,0 +1,12 @@
+Random Forest - 16 features, KDDTest+ (three classes)
+Features (16): count, dst_host_diff_srv_rate, dst_host_same_src_port_rate, dst_host_same_srv_rate, dst_host_srv_count, flag_S0, flag_SF, logged_in, same_srv_rate, serror_rate, service_http, hot, num_failed_logins, root_shell, num_compromised, num_file_creations
+
+              precision    recall  f1-score   support
+
+      Normal     0.7684    0.9302    0.8416      9711
+         DOS     0.9026    0.7425    0.8147      7460
+       PROBE     0.8288    0.5820    0.6838      2421
+
+    accuracy                         0.8157     19592
+   macro avg     0.8333    0.7516    0.7801     19592
+weighted avg     0.8270    0.8157    0.8119     19592

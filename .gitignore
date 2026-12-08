@@ -2,8 +2,11 @@ venv/
 .venv/
 __pycache__/
 *.py[cod]
-.idea/
-.vscode/
 *.log
+.env
+backups/
+*.tmp
 .DS_Store
+Thumbs.db
 Network-Intrusion-Detection-System-master/
+network-intrusion-detection-security-analysis-main/

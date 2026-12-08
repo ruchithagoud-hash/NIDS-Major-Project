@@ -1,0 +1,12 @@
+Logistic Regression - 19 features, KDDTest+ (three classes)
+Features (19): count, dst_host_diff_srv_rate, dst_host_same_src_port_rate, dst_host_same_srv_rate, dst_host_srv_count, flag_S0, flag_SF, logged_in, same_srv_rate, serror_rate, service_http, hot, num_failed_logins, root_shell, num_compromised, num_file_creations, duration, src_bytes, dst_bytes
+
+              precision    recall  f1-score   support
+
+      Normal     0.8226    0.9158    0.8667      9711
+         DOS     0.8806    0.6952    0.7770      7460
+       PROBE     0.6878    0.8216    0.7487      2421
+
+    accuracy                         0.8201     19592
+   macro avg     0.7970    0.8108    0.7975     19592
+weighted avg     0.8280    0.8201    0.8180     19592

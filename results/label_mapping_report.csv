@@ -1,0 +1,41 @@
+attack_label,class_id,class_name,used_in_training_and_testing,train_count,test_count
+apache2,1,DOS,yes,0,737
+back,1,DOS,yes,956,359
+buffer_overflow,,excluded (R2L/U2R family),no,30,20
+ftp_write,,excluded (R2L/U2R family),no,8,3
+guess_passwd,,excluded (R2L/U2R family),no,53,1231
+httptunnel,,excluded (R2L/U2R family),no,0,133
+imap,,excluded (R2L/U2R family),no,11,1
+ipsweep,2,PROBE,yes,3599,141
+land,1,DOS,yes,18,7
+loadmodule,,excluded (R2L/U2R family),no,9,2
+mailbomb,1,DOS,yes,0,293
+mscan,2,PROBE,yes,0,996
+multihop,,excluded (R2L/U2R family),no,7,18
+named,,excluded (R2L/U2R family),no,0,17
+neptune,1,DOS,yes,41214,4657
+nmap,2,PROBE,yes,1493,73
+normal,0,Normal,yes,67343,9711
+perl,,excluded (R2L/U2R family),no,3,2
+phf,,excluded (R2L/U2R family),no,4,2
+pod,1,DOS,yes,201,41
+portsweep,2,PROBE,yes,2931,157
+processtable,1,DOS,yes,0,685
+ps,,excluded (R2L/U2R family),no,0,15
+rootkit,,excluded (R2L/U2R family),no,10,13
+saint,2,PROBE,yes,0,319
+satan,2,PROBE,yes,3633,735
+sendmail,,excluded (R2L/U2R family),no,0,14
+smurf,1,DOS,yes,2646,665
+snmpgetattack,,excluded (R2L/U2R family),no,0,178
+snmpguess,,excluded (R2L/U2R family),no,0,331
+spy,,excluded (R2L/U2R family),no,2,0
+sqlattack,,excluded (R2L/U2R family),no,0,2
+teardrop,1,DOS,yes,892,12
+udpstorm,1,DOS,yes,0,2
+warezclient,,excluded (R2L/U2R family),no,890,0
+warezmaster,,excluded (R2L/U2R family),no,20,944
+worm,1,DOS,yes,0,2
+xlock,,excluded (R2L/U2R family),no,0,9
+xsnoop,,excluded (R2L/U2R family),no,0,4
+xterm,,excluded (R2L/U2R family),no,0,13

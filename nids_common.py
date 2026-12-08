@@ -33,23 +33,27 @@ RAW_COLUMNS = [
 ]
 
 # ---------------------------------------------------------------- classes ----
-CLASS_NAMES = {0: "Normal", 1: "DOS", 2: "PROBE", 3: "R2L", 4: "U2R"}
+# THREE-CLASS system: Normal, DOS and PROBE. R2L and U2R records are excluded from training and evaluation.
+CLASS_NAMES = {0: "Normal", 1: "DOS", 2: "PROBE"}
 CLASS_IDS = sorted(CLASS_NAMES)
 CLASS_LABELS = [CLASS_NAMES[i] for i in CLASS_IDS]
 
 # Risk levels are application-defined (not part of the dataset).
-RISK_LEVELS = {0: "Low Risk", 1: "High Risk", 2: "Medium Risk", 3: "High Risk", 4: "Critical Risk"}
+RISK_LEVELS = {0: "Low Risk", 1: "High Risk", 2: "Medium Risk"}
 
-# Standard NSL-KDD attack-family grouping (train + KDDTest+ labels).
+# Standard NSL-KDD attack-family grouping (train + KDDTest+ labels) for the three kept classes.
 ATTACK_FAMILIES = {
     0: ["normal"],
     1: ["back", "land", "neptune", "pod", "smurf", "teardrop",
         "apache2", "udpstorm", "processtable", "worm", "mailbomb"],
     2: ["satan", "ipsweep", "nmap", "portsweep", "mscan", "saint"],
-    3: ["guess_passwd", "ftp_write", "imap", "phf", "multihop", "warezmaster",
-        "warezclient", "spy", "xlock", "xsnoop", "snmpguess", "snmpgetattack",
-        "httptunnel", "sendmail", "named"],
-    4: ["buffer_overflow", "loadmodule", "rootkit", "perl", "sqlattack", "xterm", "ps"],
+}
+# NSL-KDD attack names of the two families that are NOT part of this system. Records with these labels are
+# dropped (see filter_three_class); they are listed only so that they are not mistaken for unmapped labels.
+EXCLUDED_ATTACKS = {
+    "guess_passwd", "ftp_write", "imap", "phf", "multihop", "warezmaster", "warezclient", "spy", "xlock", "xsnoop",
+    "snmpguess", "snmpgetattack", "httptunnel", "sendmail", "named",                      # remote-to-local family
+    "buffer_overflow", "loadmodule", "rootkit", "perl", "sqlattack", "xterm", "ps",       # user-to-root family
 }
 ATTACK_MAP = {name: cid for cid, names in ATTACK_FAMILIES.items() for name in names}
 
@@ -116,10 +120,26 @@ def add_derived_features(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def filter_three_class(df: pd.DataFrame) -> pd.DataFrame:
+    """Keep only Normal / DOS / PROBE rows (drops the excluded attack families). Raises on a label that is neither
+    mapped nor explicitly excluded, so a typo or new label can never be silently dropped."""
+    known = set(ATTACK_MAP) | EXCLUDED_ATTACKS
+    unknown = sorted(set(df["attack"]) - known)
+    if unknown:
+        raise ValueError(f"Unmapped attack labels: {unknown}")
+    return df[df["attack"].isin(ATTACK_MAP)].reset_index(drop=True)
+
+
 def map_labels(df: pd.DataFrame) -> pd.Series:
-    """Map attack names to class ids. Raises (never drops) on unmapped labels."""
+    """Map attack names to class ids (0 Normal, 1 DOS, 2 PROBE). Call filter_three_class first."""
     y = df["attack"].map(ATTACK_MAP)
     if y.isna().any():
-        unknown = sorted(df.loc[y.isna(), "attack"].unique())
-        raise ValueError(f"Unmapped attack labels: {unknown}")
+        raise ValueError(f"Rows with labels outside the three classes: {sorted(df.loc[y.isna(), 'attack'].unique())}")
     return y.astype(int)
+
+
+def load_three_class(split: str) -> pd.DataFrame:
+    """Train/Test records of the three kept classes, with derived feature columns and the class id in column `y`."""
+    df = add_derived_features(filter_three_class(load_raw(split)))
+    df["y"] = map_labels(df)
+    return df

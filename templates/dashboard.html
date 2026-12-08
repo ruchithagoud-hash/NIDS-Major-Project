@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section id="dashboard">
+  <h2 class="section-title">Dashboard</h2>
+  <p class="section-sub">
+    This system classifies network connection records into Normal traffic or one of two NSL-KDD attack
+    categories (DOS, PROBE) using Logistic Regression or Random Forest, and assigns an application-defined risk level.
+    The counts below cover the predictions made in your current browser session.
+  </p>
+
+  <div class="cards">
+    <div class="stat">
+      <span class="stat-icon blue">{{ icon('activity') }}</span>
+      <div><div class="stat-value">{{ summary.total }}</div><div class="stat-label">Total predictions</div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon green">{{ icon('check') }}</span>
+      <div><div class="stat-value">{{ summary.normal }}</div><div class="stat-label">Normal traffic</div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon amber">{{ icon('warn') }}</span>
+      <div><div class="stat-value">{{ summary.attacks }}</div><div class="stat-label">Detected attacks</div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-icon red">{{ icon('octagon') }}</span>
+      <div><div class="stat-value">{{ summary.high }}</div><div class="stat-label">High risk</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Model information</h3>
+    <dl class="facts">
+      <div><dt>Algorithms</dt><dd>Logistic Regression, Random Forest</dd></div>
+      {% for fs_name, algos in availability %}
+      <div><dt>{{ fs_name }}</dt><dd>{% for name, ok in algos %}{{ name }}{{ '' if ok else ' (unavailable)' }}{{ ', ' if not loop.last }}{% endfor %}</dd></div>
+      {% endfor %}
+      <div><dt>Input features</dt><dd>11 traffic features (10 form fields), 16 with {{ extra_features|join(', ') }}, or 19 with {{ extra_features_19|join(', ') }}</dd></div>
+      <div><dt>Output classes</dt><dd>{{ model_info.classes }}: Normal, DOS, PROBE</dd></div>
+      <div><dt>Risk levels (application-defined)</dt><dd>Normal = Low, PROBE = Medium, DOS = High</dd></div>
+      <div><dt>Training data</dt><dd>NSL-KDD (Train.txt)</dd></div>
+    </dl>
+    <p style="margin:14px 0 0"><a class="btn-link" href="{{ url_for('prediction') }}">Go to Prediction</a></p>
+  </div>
+</section>
+{% endblock %}

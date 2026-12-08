@@ -1,0 +1,7 @@
+features,model,accuracy,macro_precision,macro_recall,macro_f1
+11,Logistic Regression,0.8196,0.7968,0.8103,0.797
+11,Random Forest,0.7989,0.8224,0.737,0.7659
+16,Logistic Regression,0.8203,0.7973,0.811,0.7977
+16,Random Forest,0.8157,0.8333,0.7516,0.7801
+19,Logistic Regression,0.8201,0.797,0.8108,0.7975
+19,Random Forest,0.8499,0.8711,0.7812,0.8119
